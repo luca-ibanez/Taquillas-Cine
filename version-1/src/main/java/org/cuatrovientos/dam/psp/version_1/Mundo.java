@@ -8,13 +8,13 @@ import java.util.concurrent.TimeUnit;
 
 public class Mundo implements Runnable {
 	int asientosLlenos = 0;
+	int genteQueSeQuedoSinTicket = 0;
+	int tiempoTotalQueSeTardoDandoTickets = 0;
+	volatile boolean tiempoAAcabado = false;
 	Cola cola;
+	Semaphore semaforo;
 	Random rnd = new Random();
 	ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
-	int genteQueSeQuedoSinTicket = 0;
-	Semaphore semaforo;
-	volatile boolean tiempoAAcabado = false;
-	int tiempoTotalQueSeTardoDandoTickets = 0;
 	
 	public Mundo(Cola cola, Semaphore semaphoroAUsar) {
 		this.cola = cola;
@@ -40,9 +40,9 @@ public class Mundo implements Runnable {
 	    }, 0, 1, TimeUnit.MINUTES);
 		
 		scheduler.schedule(() -> {
-			System.out.println(asientosLlenos + " personas vieron la pelicula.");
-			System.out.println("Se tardo una media de " + (tiempoTotalQueSeTardoDandoTickets / asientosLlenos) + " segundos para dar cada ticket.");
-			System.out.println(genteQueSeQuedoSinTicket + cola.cantidadDeClientesEnCola + " personas se quedaron sin ver la pelicula.");
+			System.out.println(asientosLlenos + " personas vieron la película.");
+			System.out.println("Se tardó una media de " + (tiempoTotalQueSeTardoDandoTickets / asientosLlenos) + " segundos para dar cada ticket.");
+			System.out.println(genteQueSeQuedoSinTicket + cola.cantidadDeClientesEnCola + " personas se quedaron sin ver la película.");
 			tiempoAAcabado = true;
 			scheduler.shutdown();
 		}, Configuracion.tiempoAntesDePelicula, TimeUnit.MINUTES);
@@ -51,7 +51,12 @@ public class Mundo implements Runnable {
 	public void ticketDado(int tiempoQueSeTardoEnDarEseTicket) {
 		asientosLlenos = asientosLlenos + 1;
 		tiempoTotalQueSeTardoDandoTickets = tiempoTotalQueSeTardoDandoTickets + tiempoQueSeTardoEnDarEseTicket;
-		System.out.println("Un asiento a sido ocupado. " + asientosLlenos + " asientos ahora estan ocupados.");
+		System.out.print("Un asiento ha sido ocupado. " + asientosLlenos);
+		if (asientosLlenos != 1) {
+			System.out.println(" asientos ahora están ocupados.");
+		} else {
+			System.out.println(" asiento ahora está ocupado.");
+		}
 	}
 	
 	public boolean quedanTickets() {

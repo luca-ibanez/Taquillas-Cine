@@ -1,16 +1,13 @@
 package org.cuatrovientos.dam.psp.version_2;
 
 public class Configuracion {
-
-	public static void main(String[] args) {
-		int cantidadTaquillas = 2;
-		int tiempoMinVender = 20;
-		int tiempoMaxVender = 30;
-		int cantidadAsientos = 200;
-		int cantidadColas = 4;
-		int cantidadMaxPersonasCola = 10;
-		int cantidadMinClientesPorMin = 10; 
-		int cantidadMaxClientesPorMin = 15;
-		int tiempoAntesDePelicula = 30;
-	}
+	public static int cantidadTaquillas = 2;
+	public static int tiempoMinVender = 20;
+	public static int tiempoMaxVender = 30;
+	public static int cantidadAsientos = 200;
+	public static int cantidadColas = 4;
+	public static int cantidadMaxPersonasCola = 10;
+	public static int cantidadMinClientesPorMin = 10; 
+	public static int cantidadMaxClientesPorMin = 15;
+	public static int tiempoAntesDePelicula = 30;
 }

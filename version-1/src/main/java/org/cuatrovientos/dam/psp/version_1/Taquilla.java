@@ -4,11 +4,11 @@ import java.util.Random;
 import java.util.concurrent.Semaphore;
 
 public class Taquilla implements Runnable {
-	Random rnd = new Random();
-	Cola cola;
-	Mundo mundo;
-	Semaphore semaforo;
 	int tiempoQueSePasaVendiendoUnTicket;
+	Semaphore semaforo;
+	Mundo mundo;
+	Cola cola;
+	Random rnd = new Random();
 
 	public Taquilla(Cola colaAUsar, Mundo mundoAUsar, Semaphore semaforoAUsar) {
 		cola = colaAUsar;
@@ -34,7 +34,7 @@ public class Taquilla implements Runnable {
 							mundo.ticketDado(tiempoQueSePasaVendiendoUnTicket);
 						} else if (mundo.tiempoAAcabado == true) {
 							semaforo.release();
-							System.out.println("El trabajador paro de vender los tickets ya que la pelicula ya empezo. Se quedo un poco mas de tiempo para dar un ultimo ticket solo para que el cliente no lo comprara...");
+							System.out.println("El trabajador paró de vender los tickets, ya que la película ya empezó. Se quedó un poco más de tiempo para dar un último ticket solo para que el cliente no lo comprara...");
 							break;
 						}
 						semaforo.release();
