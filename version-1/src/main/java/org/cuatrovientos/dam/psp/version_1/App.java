@@ -4,7 +4,7 @@ import java.util.concurrent.Semaphore;
 
 public class App {
     public static void main(String[] args) {
-    	Semaphore semaforo = new Semaphore(1);
+    	Semaphore semaforo = new Semaphore(1, true); //El true es para que se de prioridad al hilo que mas tiempo haya estado esperando, ya que si no Mundo puede nunca conseguir el semaforo.
     	Cola colaAUsar = new Cola();
     	
         Mundo mundo = new Mundo(colaAUsar, semaforo);
@@ -18,15 +18,5 @@ public class App {
         hilo1.start();
         hilo2.start();
         hiloDeMundo.start();
-        
-    	
-        
     }
-    
-    //Notas:
-    //Cuando nos quedemos sin entradas, contar cuantos hay en la lista en ese momento y cuantos mas vienen antes de que la pelicula empieze.
-    //Ya que habra que dar la cantidad de gente que no obtubo tickets y cuantos clientes por minuto vienen.
-    //Puede haber varias colas, por lo que el app tendra que tener lo de los datos?
-    //Quiza necesite otra clase llamada mundo que haga track de cuanta gente llega y a que fila va, cuantos asientos ya estan llenos/no llenos (Y cuantos hay de maximo)
-    
 }

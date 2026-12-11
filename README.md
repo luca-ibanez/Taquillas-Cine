@@ -1,8 +1,8 @@
 En cada version hay una clase llamada Configuracion.java.
 
-
 Los valores dentro son los valores que el ejercicio nos daba desde el principio. Simplemente editalos para cambiar diferentes cosas:
 
+(Me parece que es innecesario decirlo abiertamente, ya que si estas editando esos archivos debes saber algo de codigo, pero todas las variables son tipo int. A si que si pones un valor invalido como una letra el programa no funcionara correctamente.)
 
 - cantidadTaquillas = Cantidad de Taquillas.
 - tiempoMinVender = Tiempo minimo antes de vender un tiquet. Es en segundos, el programa se ocupa de escalarlo.
